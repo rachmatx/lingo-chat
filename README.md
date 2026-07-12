@@ -21,16 +21,16 @@ Lingo Chat is an AI-powered language learning application designed to facilitate
 
 The application follows a modern client-server architecture utilizing a Flutter frontend and a serverless Supabase backend.
 
-| Layer | Technology | Description |
-|---------|-----------|-------------|
-| **Frontend Framework** | Flutter (Dart) | Cross-platform application supporting Android, iOS, and Web. |
-| **State Management** | Riverpod | Robust and scalable state management for application logic. |
-| **Routing** | go_router | Declarative routing for Flutter applications. |
-| **Authentication** | Supabase Auth | Handles user identities and Google OAuth integration. |
-| **Database** | Supabase PostgreSQL | Relational database secured with Row-Level Security (RLS) policies. |
-| **Backend Compute** | Supabase Edge Functions | Deno-based serverless functions acting as a secure proxy to the Gemini API. |
-| **AI Integration** | Google Gemini 2.5 Flash | The core language model handling conversational AI and language correction. |
-| **Local Storage** | SharedPreferences | Securely stores user preferences and custom API keys locally on the device. |
+| Layer                  | Technology              | Description                                                                 |
+| ---------------------- | ----------------------- | --------------------------------------------------------------------------- |
+| **Frontend Framework** | Flutter (Dart)          | Cross-platform application supporting Android, iOS, and Web.                |
+| **State Management**   | Riverpod                | Robust and scalable state management for application logic.                 |
+| **Routing**            | go_router               | Declarative routing for Flutter applications.                               |
+| **Authentication**     | Supabase Auth           | Handles user identities and Google OAuth integration.                       |
+| **Database**           | Supabase PostgreSQL     | Relational database secured with Row-Level Security (RLS) policies.         |
+| **Backend Compute**    | Supabase Edge Functions | Deno-based serverless functions acting as a secure proxy to the Gemini API. |
+| **AI Integration**     | Google Gemini 2.5 Flash | The core language model handling conversational AI and language correction. |
+| **Local Storage**      | SharedPreferences       | Securely stores user preferences and custom API keys locally on the device. |
 
 ---
 
@@ -88,7 +88,7 @@ Lingo Chat employs a robust security model to protect sensitive credentials, spe
 ### 1. Repository Initialization
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/rachmatx/lingo-chat.git
 cd lingo_chat
 flutter pub get
 ```
@@ -101,24 +101,31 @@ Create a `.env` file in the root of the project to define your Supabase connecti
 SUPABASE_URL=https://<your-project-id>.supabase.co
 SUPABASE_ANON_KEY=<your-supabase-anon-key>
 ```
-*Note: Do not include your Gemini API key in this client-facing file.*
+
+_Note: Do not include your Gemini API key in this client-facing file._
 
 ### 3. Backend Deployment (Supabase)
 
 #### Database Schema
+
 Deploy the database schema, tables, and Row-Level Security (RLS) policies to your Supabase project:
+
 ```bash
 supabase db push
 ```
 
 #### Edge Functions Secrets
+
 Inject your Google Gemini API key into the Supabase project secrets:
+
 ```bash
 supabase secrets set GEMINI_API_KEY=<your-gemini-api-key>
 ```
 
 #### Deploy Edge Functions
+
 Deploy the serverless functions to handle AI requests:
+
 ```bash
 supabase functions deploy chat
 supabase functions deploy transcribe
@@ -153,6 +160,7 @@ echo "GEMINI_API_KEY=<your-key>" >> supabase/.env.local
 # 3. Serve the Edge Functions locally
 supabase functions serve --env-file supabase/.env.local
 ```
+
 Once the local server is running, update your `.env` file in the Flutter project to point to your local Supabase instance.
 
 ---
